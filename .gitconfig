@@ -27,3 +27,5 @@
 #   navigate = true
 #   dark = true
 #   plus-style = syntax "#20303b"
+[credential]
+	helper = libsecret

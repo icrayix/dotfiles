@@ -18,5 +18,8 @@ editor = "hx"
 auto-track-created-bookmarks = "*"
 
 [git]
-sign-on-push = true
 private-commits = 'description(glob-i:"private:*")'
+
+[revsets]
+git-sign-on-push = "~signed() & mine()"
+bookmark-advance-to = 'heads(::@ ~ description(exact:""))'

@@ -95,6 +95,15 @@
       "language_servers": ["elixir-ls", "!expert", "!next-ls", "!lexical"],
       "format_on_save": "on",
     },
+    "Roc": {
+      "formatter": {
+        "external": {
+          "command": "roc",
+          "arguments": ["fmt", "--stdin"],
+        },
+      },
+      "format_on_save": "on",
+    },
   },
   "lsp": {
     "tailwindcss-language-server": {
@@ -103,6 +112,11 @@
           "heex": "html",
           "Elixir": "html",
         },
+      },
+    },
+    "roc": {
+      "initialization_options": {
+        "trustedWorkspace": true,
       },
     },
     "tinymist": {

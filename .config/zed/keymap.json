@@ -107,7 +107,7 @@
   {
     "context": "vim_mode == insert && !menu",
     "bindings": {
-      "j k": "vim::NormalBefore",
+      "j k": "vim::SwitchToNormalMode",
     },
   },
   {

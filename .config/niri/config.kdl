@@ -76,7 +76,7 @@ output "eDP-1" {
 
 output "PNP(AOC) Q27B35S3 2RRRBHA000351" {
     mode "2560x1440@120.001"
-    position x=-320 y=-1440
+    position x=1920 y=-120
 }
 
 // Named workspaces are bound to Mod+1..3 and keep their number on either monitor.
@@ -516,8 +516,8 @@ binds {
     Mod+Shift+Ctrl+K     { move-workspace-to-monitor-up; }
     Mod+Shift+Ctrl+L     { move-workspace-to-monitor-right; }
 
-    Mod+E { focus-monitor-up; }
-    Mod+D { focus-monitor-down; }
+    Mod+A { focus-monitor-left; }
+    Mod+D { focus-monitor-right; }
 
     // Alternatively, there are commands to move just a single window:
     // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
