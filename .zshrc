@@ -23,11 +23,15 @@ source "${ZINIT_HOME}/zinit.zsh"
 zinit ice depth=1; zinit light romkatv/powerlevel10k
 
 # Add in zsh plugins
-zinit light zsh-users/zsh-syntax-highlighting
+# zsh-vi-mode defaults to lazy init on first prompt, which re-binds keys after
+# this file and wipes the ^p/^n and fzf bindings below.
+ZVM_INIT_MODE=sourcing
+zinit light jeffreytse/zsh-vi-mode
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
-zinit light jeffreytse/zsh-vi-mode
+# Must load after every other plugin that defines widgets.
+zinit light zsh-users/zsh-syntax-highlighting
 
 # Add in snippets
 zinit snippet OMZL::git.zsh
@@ -79,18 +83,13 @@ eval "$(fzf --zsh)"
 eval "$(zoxide init --cmd cd zsh)"
 emulate zsh -c "$(direnv hook zsh)"
 
-# Start ssh-agent
-if [ -z "$SSH_AGENT_PID" ]; then
-    eval "$(ssh-agent -s)" > /dev/null
-fi
-
-export SSH_AUTH_SOCK=~/.1password/agent.sock
-export PATH=$PATH:~/.cargo/bin:~/go/bin:~/go/bin:~/.local/bin
-
 alias docker="podman"
 
-# opencode
-export PATH=/home/tobi/.opencode/bin:/home/tobi/.bun/bin:$PATH
+export SSH_AUTH_SOCK=~/.1password/agent.sock
+
+# ~/.local/bin is added in .zprofile.
+typeset -U path
+path=(~/.opencode/bin ~/.bun/bin $path ~/.cargo/bin ~/go/bin)
 
 # Vite+ bin (https://viteplus.dev)
-. "$HOME/.vite-plus/env"
+[[ -r ~/.vite-plus/env ]] && . ~/.vite-plus/env
