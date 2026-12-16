@@ -597,6 +597,8 @@ binds {
     Mod+Ctrl+1 { move-column-to-workspace "code"; }
     Mod+Ctrl+2 { move-column-to-workspace "browser"; }
     Mod+Ctrl+3 { move-column-to-workspace "side"; }
+    // Makes the focused workspace "code"; the old "code" workspace takes over its previous name.
+    Mod+Shift+1 { spawn "~/.config/niri/scripts/claim-code-workspace.sh"; }
     Mod+Ctrl+4 { move-column-to-workspace 4; }
     Mod+Ctrl+5 { move-column-to-workspace 5; }
     Mod+Ctrl+6 { move-column-to-workspace 6; }
