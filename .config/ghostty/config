@@ -1,4 +1,7 @@
 theme = 0x96f
+# Text below this contrast ratio becomes black or white. 2 rescues text on 0x96f's
+# light cyan "blue" (1.9) but keeps dim hints (2.03) dim.
+minimum-contrast = 2
 font-family = JetBrains Mono
 font-size = 12
 background-opacity = 0.95
@@ -8,6 +11,7 @@ mouse-hide-while-typing = true
 confirm-close-surface = true
 quit-after-last-window-closed = false
 working-directory = home
+command = /usr/bin/nu
 
 keybind = alt+t=new_tab
 keybind = alt+q=close_surface
