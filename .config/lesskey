@@ -1,0 +1,4 @@
+#env
+# Picked up by less itself, so it applies to every program that pages through
+# less (git, man, ...) without exporting LESS.
+LESS = --quit-if-one-screen --quit-on-intr --ignore-case --incsearch --LONG-PROMPT --no-edit-warn --chop-long-lines --HILITE-UNREAD --tilde --RAW-CONTROL-CHARS
