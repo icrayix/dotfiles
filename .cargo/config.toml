@@ -1,0 +1,6 @@
+[build]
+rustc-wrapper = "sccache"
+
+[install]
+# Installs into ~/.local/bin, the only user bin dir on PATH.
+root = "/home/tobi/.local"
