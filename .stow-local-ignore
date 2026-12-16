@@ -1,0 +1,5 @@
+\.git
+\.gitignore
+\.jj
+\.stow-local-ignore
+^/AGENTS\.md
