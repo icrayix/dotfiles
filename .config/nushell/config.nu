@@ -22,7 +22,7 @@ $env.config.keybindings ++= [{
 $env.config.menus ++= [{
     name: completion_menu, only_buffer_difference: false, marker: "| "
     type: { layout: ide, border: false, max_completion_height: 15 }
-    style: { text: default, selected_text: { attr: r }, match_text: { attr: u }, selected_match_text: { attr: ur } }
+    style: { match_text: { attr: u } }
 }]
 
 # Arguments of external commands come from carapace, which falls back to zsh's
@@ -41,7 +41,12 @@ $env.config.completions.external.completer = {|place|
 $env.config.hooks.pre_prompt ++= [{|| print "" }]
 let prompt_char = {|c| if $env.LAST_EXIT_CODE == 0 { $"(ansi magenta)($c) " } else { $"(ansi red)($c) " } }
 $env.config.prompt = {
-    left: {|| $"(ansi blue)($env.PWD | str replace $nu.home-dir '~')(ansi reset)\n" }
+    left: {||
+        let dir = try {
+            ["~" ($env.PWD | path relative-to $nu.home-dir)] | compact --empty | path join
+        } catch { $env.PWD }
+        $"(ansi blue)($dir)(ansi reset)\n"
+    }
     right: {||
         let code = $env.LAST_EXIT_CODE
         # Negative (nu) or above 128 (shells) means the command was killed by a signal.
