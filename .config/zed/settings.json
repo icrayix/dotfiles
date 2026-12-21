@@ -61,7 +61,7 @@
   },
   "terminal": {
     "env": {
-      "EDITOR": "zed --wait",
+      "EDITOR": "zeditor --wait",
     },
   },
   "project_panel": {
