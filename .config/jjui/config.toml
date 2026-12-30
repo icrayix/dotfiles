@@ -1,2 +1,8 @@
 [bookmark]
 interactive_bookmark_pane = true
+
+[preview]
+show_at_start = true
+
+[preview.object.node]
+command = ["show", "--stat", "--color", "always", "-r", "$object.change_id"]
